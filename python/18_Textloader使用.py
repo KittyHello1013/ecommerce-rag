@@ -7,8 +7,8 @@ loader = TextLoader(
 )
 document = loader.load()
 spliter = RecursiveCharacterTextSplitter(
-    chunk_size = 800,#每个chunk的长度
-    chunk_overlap = 100,#允许重叠的字符数
+    chunk_size = 400,#每个chunk的长度
+    chunk_overlap = 80,#允许重叠的字符数
     #切分的规则，以什么结束的可以切
     separators= ["\n\n", "\n", "。", "！", "？", "；", ".", "!", "?", ";"],
     length_function = len,#统计字符长度的依据函数

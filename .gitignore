@@ -5,6 +5,8 @@ build/
 dist/
 wheels/
 *.egg-info
+data/chunks.json
+data/faiss_*/
 
 # Virtual environments
 .venv
