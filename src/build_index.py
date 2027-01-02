@@ -7,7 +7,7 @@ import json
 with open("./data/chunks.json","r",encoding="utf-8") as f:
   records = json.load(f)
 
-# 将读取的文件进行清洗，变为document文件类型
+# 将读取的文件进行格式转换，变为document文件类型
 documents = [
   Document(
     page_content = r["text"],
@@ -20,15 +20,14 @@ documents = [
   for r in records
 ]
 
-""" print(documents[0].page_content) """
 
 # 嵌入模型
-embedings = HuggingFaceEmbeddings(
+embeddings = HuggingFaceEmbeddings(
   model_name = "BAAI/bge-small-zh-v1.5",
 )
 
 # 建立索引库
-index_db = FAISS.from_documents(documents,embedings)
+index_db = FAISS.from_documents(documents,embeddings)
 
 # 保存到本地
 index_db.save_local("./data/faiss_db")
